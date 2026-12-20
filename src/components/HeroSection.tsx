@@ -85,8 +85,8 @@ export function HeroSection({ scrollY, branding, logoLightSrc }: HeroSectionProp
               <span className="text-[#E8C5B8]">{branding.heroTitleHighlight}</span>
             </h1>
 
-            <p className="text-[14px] sm:text-[16px] md:text-[18px] font-medium leading-[1.55] sm:leading-[1.6] text-[#FDF7F4]/90 max-w-lg">
-              {branding.heroSubtitle}
+            <p className="text-[14px] sm:text-[16px] md:text-[18px] font-medium leading-[1.55] sm:leading-[1.6] text-[#FDF7F4]/90 max-w-lg whitespace-pre-line">
+              {branding.heroSubtitle.replace(/commence ici\.[ \t]+/i, 'commence ici.\n')}
             </p>
           </div>
 

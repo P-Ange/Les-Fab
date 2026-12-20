@@ -439,20 +439,16 @@ export function AdminPortal({
               </form>
             )}
 
-            <button
-              type="button"
-              onClick={() => void handleGoogleLogin()}
-              className={`pop-btn w-full min-h-[46px] rounded-lg px-5 text-[12.5px] font-extrabold uppercase inline-flex items-center justify-center gap-2 cursor-pointer ${
-                isSupabaseConfigured
-                  ? 'bg-[#FDF7F4] text-[#1A1111]'
-                  : 'bg-[#D3A192] text-[#1A1111]'
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
-              {isSupabaseConfigured
-                ? 'Continuer avec Google'
-                : 'Se connecter avec Google'}
-            </button>
+            {!isSupabaseConfigured && (
+              <button
+                type="button"
+                onClick={() => void handleGoogleLogin()}
+                className="pop-btn w-full min-h-[46px] rounded-lg bg-[#D3A192] text-[#1A1111] px-5 text-[12.5px] font-extrabold uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
+                Se connecter avec Google
+              </button>
+            )}
 
             <button
               type="button"

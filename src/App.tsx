@@ -28,14 +28,62 @@ import {
   type OnboardingState,
 } from './utils/onboardingLogic';
 
+const SITE_CONTENT_CACHE_KEY = 'fabs_site_content_cache_v1';
+
+interface CachedContentPayload {
+  content: SiteContent;
+  updatedAt: string | null;
+}
+
+function loadCachedSiteContent(): CachedContentPayload | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(SITE_CONTENT_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as {
+      content?: Partial<SiteContent>;
+      updatedAt?: string | null;
+    };
+    if (!parsed || typeof parsed !== 'object' || !parsed.content) return null;
+    return {
+      content: mergeWithDefaultContent(parsed.content),
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedSiteContent(content: SiteContent, updatedAt: string | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      SITE_CONTENT_CACHE_KEY,
+      JSON.stringify({ content, updatedAt })
+    );
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
 function isAdminPath(pathname: string): boolean {
   return pathname === '/admin' || pathname.startsWith('/admin/');
 }
 
 export default function App() {
+  const [cachedInitial] = useState<CachedContentPayload | null>(() =>
+    loadCachedSiteContent()
+  );
   const [state, setState] = useState<OnboardingState>(() => loadOnboardingState());
-  const [content, setContent] = useState<SiteContent>(() => createDefaultSiteContent());
-  const [contentUpdatedAt, setContentUpdatedAt] = useState<string | null>(null);
+  const [content, setContent] = useState<SiteContent>(
+    () => cachedInitial?.content ?? createDefaultSiteContent()
+  );
+  const [contentUpdatedAt, setContentUpdatedAt] = useState<string | null>(
+    () => cachedInitial?.updatedAt ?? null
+  );
+  const [isContentLoaded, setIsContentLoaded] = useState<boolean>(() =>
+    Boolean(cachedInitial)
+  );
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() =>
     typeof window !== 'undefined' ? isAdminPath(window.location.pathname) : false
   );
@@ -60,6 +108,7 @@ export default function App() {
           if (!cancelled) {
             setContent(data.content);
             setContentUpdatedAt(data.updatedAt);
+            saveCachedSiteContent(data.content, data.updatedAt);
           }
           return;
         }
@@ -70,11 +119,18 @@ export default function App() {
           updatedAt?: string | null;
         };
         if (!cancelled && json.content) {
-          setContent(mergeWithDefaultContent(json.content));
-          setContentUpdatedAt(json.updatedAt ?? null);
+          const merged = mergeWithDefaultContent(json.content);
+          const nextUpdatedAt = json.updatedAt ?? null;
+          setContent(merged);
+          setContentUpdatedAt(nextUpdatedAt);
+          saveCachedSiteContent(merged, nextUpdatedAt);
         }
       } catch {
-        // Retain bundled defaults smoothly if offline
+        // Retain cached or bundled defaults smoothly if offline
+      } finally {
+        if (!cancelled) {
+          setIsContentLoaded(true);
+        }
       }
     };
     void fetchContent();
@@ -141,8 +197,11 @@ export default function App() {
         publishedContent={content}
         updatedAt={contentUpdatedAt}
         onContentSaved={(nextContent, nextUpdatedAt) => {
-          setContent(mergeWithDefaultContent(nextContent));
+          const merged = mergeWithDefaultContent(nextContent);
+          setContent(merged);
           setContentUpdatedAt(nextUpdatedAt);
+          setIsContentLoaded(true);
+          saveCachedSiteContent(merged, nextUpdatedAt);
         }}
         onExitAdmin={() => navigateTo('/')}
       />
@@ -223,6 +282,7 @@ export default function App() {
             title={content.branding.ecosystemSectionTitle}
             footerNote={content.branding.ecosystemFooterNote}
             photoSrc={content.images.ecosystemPhoto}
+            isMediaReady={isContentLoaded}
             headerLabel={content.uiTexts.step01HeaderLabel}
             buttonTodo={content.uiTexts.step01ButtonTodo}
             buttonDone={content.uiTexts.step01ButtonDone}

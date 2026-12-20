@@ -175,7 +175,7 @@ export const DEFAULT_BRANDING: SiteBrandingTexts = {
   heroTitlePrefix: 'Bienvenue chez',
   heroTitleHighlight: 'Les F.A.B.',
   heroSubtitle:
-    'Votre parcours commence ici. Rejoignez l’équipe, installez Telegram et avancez étape par étape à votre rythme.',
+    'Votre parcours commence ici.\nRejoignez l’équipe, installez Telegram et avancez étape par étape à votre rythme.',
   ecosystemSectionTitle: 'Les F.A.B., True Essence & Inspyr',
   ecosystemFooterNote:
     'Espace prêt à accueillir l’histoire personnelle de votre équipe et la présentation de vos référents.',

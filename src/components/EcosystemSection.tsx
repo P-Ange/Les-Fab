@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { CirclePresentation } from '../data/onboardingData';
 
@@ -9,6 +9,7 @@ interface EcosystemSectionProps {
   title: string;
   footerNote: string;
   photoSrc: string;
+  isMediaReady?: boolean;
   headerLabel: string;
   buttonTodo: string;
   buttonDone: string;
@@ -21,13 +22,23 @@ export function EcosystemSection({
   title,
   footerNote,
   photoSrc,
+  isMediaReady = true,
   headerLabel,
   buttonTodo,
   buttonDone,
   onToggleStep,
 }: EcosystemSectionProps) {
   const [activeId, setActiveId] = useState<'fabs' | 'true-essence' | 'inspyr'>('fabs');
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const activeCircle = circles.find((c) => c.id === activeId) ?? circles[0];
+  const isImageVisible = isMediaReady && loadedSrc === photoSrc;
+
+  useEffect(() => {
+    if (isMediaReady && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoadedSrc(photoSrc);
+    }
+  }, [isMediaReady, photoSrc]);
 
   return (
     <section
@@ -65,13 +76,26 @@ export function EcosystemSection({
           <div className="p-4 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-stretch">
             {/* Left: Stepped Trio Photo framed with exact image rules */}
             <div className="lg:col-span-5">
-              <div className="pop-image overflow-hidden bg-[#FDF7F4] h-full aspect-[16/10] lg:aspect-auto lg:min-h-[280px]">
-                <img
-                  src={photoSrc}
-                  alt="Trois flacons Olfazeta sur des socles travertin symbolisant Les F.A.B., True Essence et Inspyr"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+              <div className="pop-image overflow-hidden bg-[#F1D1C8]/45 h-full aspect-[16/10] lg:aspect-auto lg:min-h-[280px] relative">
+                {!isImageVisible && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[#F1D1C8]/50 animate-pulse"
+                  />
+                )}
+                {isMediaReady && (
+                  <img
+                    ref={imgRef}
+                    src={photoSrc}
+                    alt="Trois flacons Olfazeta sur des socles travertin symbolisant Les F.A.B., True Essence et Inspyr"
+                    referrerPolicy="no-referrer"
+                    onLoad={() => setLoadedSrc(photoSrc)}
+                    onError={() => setLoadedSrc(photoSrc)}
+                    className={`relative w-full h-full object-cover transition-opacity duration-200 ${
+                      isImageVisible ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                )}
               </div>
             </div>
 

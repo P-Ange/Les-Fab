@@ -229,9 +229,21 @@ export async function uploadImageToSupabaseStorage(
     });
 
   if (uploadError) {
+    const msg = uploadError.message || '';
+    const lower = msg.toLowerCase();
+    if (lower.includes('bucket not found') || lower.includes('nosuchbucket')) {
+      throw new Error(
+        'Le dossier d’images « site-images » n’existe pas encore dans Supabase Storage. Exécutez le script SQL de configuration dans Supabase → SQL Editor.'
+      );
+    }
+    if (lower.includes('policy') || lower.includes('row-level security') || lower.includes('permission')) {
+      throw new Error(
+        'Droits administrateur requis dans Supabase Storage pour téléverser une image.'
+      );
+    }
     throw new Error(
-      uploadError.message.toLowerCase().includes('policy')
-        ? 'Droits administrateur requis pour téléverser une image.'
+      msg
+        ? `Échec du téléversement dans Supabase Storage (${msg}).`
         : 'Échec du téléversement dans Supabase Storage.'
     );
   }
