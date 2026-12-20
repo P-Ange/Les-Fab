@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #3e2a2a;
+  --bg-deep: #2b1c1c;
+  --bg-secondary: #f1d1c8;
+  --bg-card: #fdf7f4;
+  --accent-primary: #d3a192;
+  --accent-deep: #b88272;
+  --brand-soft: #e8c5b8;
+  --text-light: #fdf7f4;
+  --ink: #1a1111;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-main);
+  color: var(--text-light);
+}
+
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.font-logo {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature editorial neo-brutalist borders & solid offset shadows */
+.pop-box {
+  border: 2px solid #1a1111;
+  box-shadow: 3px 3px 0 #1a1111;
+}
+
+.pop-box-lg {
+  border: 2px solid #1a1111;
+  box-shadow: 4px 4px 0 #1a1111;
+}
+
+.pop-image {
+  border: 1.5px solid #1a1111;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #1a1111;
+}
+
+.pop-btn {
+  border: 2px solid #1a1111;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #1a1111;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease;
+}
+
+.pop-btn:hover {
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 3px 3px 0 #1a1111;
+}
+
+.pop-btn:active {
+  transform: translate3d(1px, 1px, 0);
+  box-shadow: 1px 1px 0 #1a1111;
+}
+
+/* Flat rose poudré card header strip (replaces previous gold gradient) */
+.card-header-blush,
+.gold-ribbon {
+  background-color: #f1d1c8;
+  color: #1a1111;
+}
+
+/* Flat terracotta rosé / nude primary accent (no gradient) */
+.accent-nude {
+  background-color: #d3a192;
+  color: #1a1111;
+}
+
+/* Subtle editorial halftone patterns harmonized with the Nude & Chocolat palette */
+.halftone-coral {
+  background-image: radial-gradient(rgba(232, 197, 184, 0.38) 2px, transparent 2.2px);
+  background-size: 11px 11px;
+}
+
+.halftone-coral-lg {
+  background-image: radial-gradient(rgba(211, 161, 146, 0.32) 2.6px, transparent 2.8px);
+  background-size: 14px 14px;
+}
+
+.halftone-gold {
+  background-image: radial-gradient(rgba(211, 161, 146, 0.42) 1.8px, transparent 2px);
+  background-size: 9px 9px;
+}
+
+.halftone-ink {
+  background-image: radial-gradient(rgba(26, 17, 17, 0.3) 1.8px, transparent 2px);
+  background-size: 9px 9px;
+}
+
+/* Diagonal nude & ivory connector ribbon */
+.candy-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #d3a192,
+    #d3a192 10px,
+    #fdf7f4 10px,
+    #fdf7f4 20px
+  );
+  border: 2px solid #1a1111;
+}
+
+/* Subtle nav underline */
+.nav-pop-link {
+  position: relative;
+}
+.nav-pop-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background-color: #1a1111;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-pop-link:hover::after,
+.nav-pop-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #e8c5b8;
+  outline-offset: 2px;
+}
+
+@keyframes popFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+}
+
+.animate-pop-float {
+  animation: popFloat 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
