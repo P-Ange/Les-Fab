@@ -2,6 +2,10 @@ import { useState, type ChangeEvent } from 'react';
 import { RotateCcw, Upload } from 'lucide-react';
 import { authFetch } from '../../lib/firebase';
 import {
+  isSupabaseConfigured,
+  uploadImageToSupabaseStorage,
+} from '../../lib/supabase';
+import {
   DEFAULT_IMAGES,
   isSafeImageSrc,
   type SiteContent,
@@ -72,29 +76,35 @@ export function AdminImagesTab({ draft, onChange }: AdminImagesTabProps) {
     setNoticeBySlot((prev) => ({ ...prev, [slot]: '' }));
 
     try {
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result ?? ''));
-        reader.onerror = () => reject(new Error('Lecture du fichier impossible.'));
-        reader.readAsDataURL(file);
-      });
+      let nextUrl: string;
+      if (isSupabaseConfigured) {
+        nextUrl = await uploadImageToSupabaseStorage(slot, file);
+      } else {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result ?? ''));
+          reader.onerror = () => reject(new Error('Lecture du fichier impossible.'));
+          reader.readAsDataURL(file);
+        });
 
-      const response = await authFetch('/api/admin/images', {
-        method: 'POST',
-        body: JSON.stringify({
-          slot,
-          fileName: file.name,
-          dataBase64: dataUrl,
-        }),
-      });
-      const json = (await response.json()) as { url?: string; error?: string };
-      if (!response.ok || !json.url) {
-        throw new Error(json.error || 'Échec du téléversement.');
+        const response = await authFetch('/api/admin/images', {
+          method: 'POST',
+          body: JSON.stringify({
+            slot,
+            fileName: file.name,
+            dataBase64: dataUrl,
+          }),
+        });
+        const json = (await response.json()) as { url?: string; error?: string };
+        if (!response.ok || !json.url) {
+          throw new Error(json.error || 'Échec du téléversement.');
+        }
+        nextUrl = json.url;
       }
 
       onChange({
         ...draft,
-        images: { ...draft.images, [slot]: json.url },
+        images: { ...draft.images, [slot]: nextUrl },
       });
       setNoticeBySlot((prev) => ({
         ...prev,

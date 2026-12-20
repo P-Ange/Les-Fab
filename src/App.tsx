@@ -10,6 +10,10 @@ import { QuickAccessBubble } from './components/QuickAccessBubble';
 import { StepsTimelineSection } from './components/StepsTimelineSection';
 import { TelegramVideoModal } from './components/TelegramVideoModal';
 import {
+  isSupabaseConfigured,
+  loadPublishedContentFromSupabase,
+} from './lib/supabase';
+import {
   createDefaultSiteContent,
   mergeWithDefaultContent,
   type SiteContent,
@@ -46,11 +50,19 @@ export default function App() {
     saveOnboardingState(state);
   }, [state]);
 
-  // Load persisted site content from PostgreSQL backend
+  // Load persisted site content from Supabase (Netlify mode) or PostgreSQL API (AI Studio mode)
   useEffect(() => {
     let cancelled = false;
     const fetchContent = async () => {
       try {
+        if (isSupabaseConfigured) {
+          const data = await loadPublishedContentFromSupabase();
+          if (!cancelled) {
+            setContent(data.content);
+            setContentUpdatedAt(data.updatedAt);
+          }
+          return;
+        }
         const res = await fetch('/api/content', { cache: 'no-store' });
         if (!res.ok) return;
         const json = (await res.json()) as {

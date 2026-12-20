@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   ArrowLeft,
@@ -14,6 +14,17 @@ import {
   Type,
 } from 'lucide-react';
 import { auth, authFetch, logOut, signInWithGoogle } from '../../lib/firebase';
+import {
+  claimSupabaseInitialAdmin,
+  getSupabaseAdminSession,
+  isSupabaseConfigured,
+  resetContentInSupabase,
+  saveContentToSupabase,
+  signInWithSupabaseEmail,
+  signInWithSupabaseGoogle,
+  signOutSupabase,
+  supabase,
+} from '../../lib/supabase';
 import type { SiteContent } from '../../shared/siteContent';
 import { BrandMark } from '../BrandMark';
 import { AdminImagesTab } from './AdminImagesTab';
@@ -55,10 +66,14 @@ export function AdminPortal({
   onExitAdmin,
 }: AdminPortalProps) {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [hasSupabaseSession, setHasSupabaseSession] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const [session, setSession] = useState<SessionInfo | null>(null);
   const [sessionLoading, setSessionLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [emailSubmitting, setEmailSubmitting] = useState(false);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('liens');
   const [draft, setDraft] = useState<SiteContent>(publishedContent);
@@ -74,6 +89,66 @@ export function AdminPortal({
   }, [publishedContent, isDirty]);
 
   useEffect(() => {
+    if (isSupabaseConfigured && supabase) {
+      const client = supabase;
+      let active = true;
+      const syncSession = async () => {
+        const { data } = await client.auth.getSession();
+        if (!active) return;
+        const sbSession = data.session;
+        setHasSupabaseSession(Boolean(sbSession));
+        setAuthReady(true);
+        if (!sbSession) {
+          setSession(null);
+          return;
+        }
+        setSessionLoading(true);
+        setAuthError(null);
+        try {
+          const info = await getSupabaseAdminSession(sbSession);
+          if (active) setSession(info);
+        } catch (err) {
+          if (active) {
+            setAuthError(
+              err instanceof Error ? err.message : 'Vérification de session impossible.'
+            );
+          }
+        } finally {
+          if (active) setSessionLoading(false);
+        }
+      };
+      void syncSession();
+      const { data: listener } = supabase.auth.onAuthStateChange((_event, sbSession) => {
+        if (!active) return;
+        setHasSupabaseSession(Boolean(sbSession));
+        setAuthReady(true);
+        if (!sbSession) {
+          setSession(null);
+          return;
+        }
+        setSessionLoading(true);
+        setAuthError(null);
+        void getSupabaseAdminSession(sbSession)
+          .then((info) => {
+            if (active) setSession(info);
+          })
+          .catch((err: unknown) => {
+            if (active) {
+              setAuthError(
+                err instanceof Error ? err.message : 'Vérification de session impossible.'
+              );
+            }
+          })
+          .finally(() => {
+            if (active) setSessionLoading(false);
+          });
+      });
+      return () => {
+        active = false;
+        listener.subscription.unsubscribe();
+      };
+    }
+
     const unsub = onAuthStateChanged(auth, (user) => {
       setFirebaseUser(user);
       setAuthReady(true);
@@ -85,7 +160,7 @@ export function AdminPortal({
   }, []);
 
   useEffect(() => {
-    if (!firebaseUser) return;
+    if (isSupabaseConfigured || !firebaseUser) return;
     let cancelled = false;
     const loadSession = async () => {
       setSessionLoading(true);
@@ -118,7 +193,11 @@ export function AdminPortal({
   const handleGoogleLogin = async () => {
     setAuthError(null);
     try {
-      await signInWithGoogle();
+      if (isSupabaseConfigured) {
+        await signInWithSupabaseGoogle();
+      } else {
+        await signInWithGoogle();
+      }
     } catch (err) {
       setAuthError(
         err instanceof Error
@@ -128,14 +207,41 @@ export function AdminPortal({
     }
   };
 
+  const handleEmailLogin = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setAuthError(null);
+    if (!loginEmail.trim() || !loginPassword) {
+      setAuthError('Saisissez votre adresse e-mail et votre mot de passe.');
+      return;
+    }
+    setEmailSubmitting(true);
+    try {
+      await signInWithSupabaseEmail(loginEmail, loginPassword);
+      setLoginPassword('');
+    } catch (err) {
+      setAuthError(
+        err instanceof Error ? err.message : 'La connexion a échoué.'
+      );
+    } finally {
+      setEmailSubmitting(false);
+    }
+  };
+
   const handleClaimAdmin = async () => {
     setAuthError(null);
     setSessionLoading(true);
     try {
-      const res = await authFetch('/api/admin/claim', { method: 'POST' });
-      const json = (await res.json()) as { role?: string; error?: string };
-      if (!res.ok) {
-        throw new Error(json.error || 'Activation impossible.');
+      if (isSupabaseConfigured) {
+        const ok = await claimSupabaseInitialAdmin();
+        if (!ok) {
+          throw new Error('Un administrateur est déjà configuré pour ce portail.');
+        }
+      } else {
+        const res = await authFetch('/api/admin/claim', { method: 'POST' });
+        const json = (await res.json()) as { role?: string; error?: string };
+        if (!res.ok) {
+          throw new Error(json.error || 'Activation impossible.');
+        }
       }
       setSession((prev) =>
         prev
@@ -159,6 +265,14 @@ export function AdminPortal({
     setSaving(true);
     setFeedback(null);
     try {
+      if (isSupabaseConfigured) {
+        const saved = await saveContentToSupabase(draft, session?.user.email ?? '');
+        onContentSaved(saved.content, saved.updatedAt);
+        setDraft(saved.content);
+        setIsDirty(false);
+        setFeedback({ type: 'ok', text: 'Modifications enregistrées et publiées.' });
+        return;
+      }
       const res = await authFetch('/api/admin/content', {
         method: 'PUT',
         body: JSON.stringify(draft),
@@ -194,6 +308,14 @@ export function AdminPortal({
     setSaving(true);
     setFeedback(null);
     try {
+      if (isSupabaseConfigured) {
+        const reset = await resetContentInSupabase(session?.user.email ?? '');
+        onContentSaved(reset.content, reset.updatedAt);
+        setDraft(reset.content);
+        setIsDirty(false);
+        setFeedback({ type: 'ok', text: 'Contenu par défaut restauré.' });
+        return;
+      }
       const res = await authFetch('/api/admin/reset', { method: 'POST' });
       const json = (await res.json()) as {
         content?: SiteContent;
@@ -218,13 +340,20 @@ export function AdminPortal({
   };
 
   const handleLogout = async () => {
-    await logOut();
+    if (isSupabaseConfigured) {
+      await signOutSupabase();
+      setHasSupabaseSession(false);
+    } else {
+      await logOut();
+    }
     setSession(null);
     setIsDirty(false);
   };
 
+  const hasActiveUser = isSupabaseConfigured ? hasSupabaseSession : Boolean(firebaseUser);
+
   // Loading state
-  if (!authReady || (firebaseUser && sessionLoading && !session)) {
+  if (!authReady || (hasActiveUser && sessionLoading && !session)) {
     return (
       <div className="min-h-screen bg-[#3E2A2A] flex items-center justify-center p-4">
         <div className="pop-box-lg rounded-2xl bg-[#FDF7F4] text-[#1A1111] px-8 py-10 text-center space-y-3">
@@ -237,39 +366,92 @@ export function AdminPortal({
   }
 
   // Signed-out login screen
-  if (!firebaseUser || !session) {
+  if (!hasActiveUser || !session) {
     return (
       <div className="min-h-screen bg-[#3E2A2A] p-3 sm:p-6 flex items-center justify-center">
         <div className="w-full max-w-md pop-box-lg rounded-2xl bg-[#FDF7F4] text-[#1A1111] overflow-hidden">
-          <div className="bg-[#F1D1C8] px-5 py-4 border-b-2 border-[#1A1111] flex items-center justify-between gap-3">
+          <div className="bg-[#F1D1C8] text-[#1A1111] px-5 py-4 border-b-2 border-[#1A1111] flex items-center justify-between gap-3">
             <div>
               <p className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#3E2A2A]">
                 Espace réservé
               </p>
-              <h1 className="font-extrabold uppercase text-xl">Administration</h1>
+              <h1 className="font-extrabold uppercase text-xl text-[#1A1111]">Administration</h1>
             </div>
             <BrandMark variant="header" logoInkSrc={publishedContent.images.logoInk} />
           </div>
 
           <div className="p-6 space-y-5 bg-[#FDF7F4] text-[#1A1111]">
             <p className="text-[14px] leading-relaxed font-medium text-[#3E2A2A]">
-              Connectez-vous avec votre compte Google pour modifier durablement vos liens,
-              textes, modules de formation et images du portail.
+              Connectez-vous pour modifier durablement vos liens, textes, modules de
+              formation et images du portail.
             </p>
 
             {authError && (
-              <p className="pop-box rounded-lg bg-[#F1D1C8] text-[#1A1111] px-3.5 py-2.5 text-[12.5px] font-bold">
+              <p className="pop-box rounded-lg bg-[#F1D1C8] text-[#7A1D0E] px-3.5 py-2.5 text-[12.5px] font-bold">
                 {authError}
               </p>
+            )}
+
+            {isSupabaseConfigured && (
+              <form onSubmit={(e) => void handleEmailLogin(e)} className="space-y-3">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="admin-email"
+                    className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#1A1111]"
+                  >
+                    Adresse e-mail
+                  </label>
+                  <input
+                    id="admin-email"
+                    type="email"
+                    autoComplete="email"
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    placeholder="vous@exemple.com"
+                    className="w-full px-3.5 min-h-[44px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label
+                    htmlFor="admin-password"
+                    className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#1A1111]"
+                  >
+                    Mot de passe
+                  </label>
+                  <input
+                    id="admin-password"
+                    type="password"
+                    autoComplete="current-password"
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full px-3.5 min-h-[44px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={emailSubmitting}
+                  className="pop-btn w-full min-h-[46px] rounded-lg bg-[#D3A192] text-[#1A1111] px-5 text-[12.5px] font-extrabold uppercase inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
+                  {emailSubmitting ? 'Connexion…' : 'Se connecter'}
+                </button>
+              </form>
             )}
 
             <button
               type="button"
               onClick={() => void handleGoogleLogin()}
-              className="pop-btn w-full min-h-[48px] rounded-lg bg-[#D3A192] text-[#1A1111] px-5 text-[13px] font-extrabold uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
+              className={`pop-btn w-full min-h-[46px] rounded-lg px-5 text-[12.5px] font-extrabold uppercase inline-flex items-center justify-center gap-2 cursor-pointer ${
+                isSupabaseConfigured
+                  ? 'bg-[#FDF7F4] text-[#1A1111]'
+                  : 'bg-[#D3A192] text-[#1A1111]'
+              }`}
             >
               <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
-              Se connecter avec Google
+              {isSupabaseConfigured
+                ? 'Continuer avec Google'
+                : 'Se connecter avec Google'}
             </button>
 
             <button
