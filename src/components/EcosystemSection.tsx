@@ -102,8 +102,8 @@ export function EcosystemSection({
             {/* Right: Interactive 3-Circle Switcher + Explanatory Copy */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <h2 className="font-extrabold uppercase text-[1.45rem] sm:text-3xl md:text-4xl leading-[1.08] tracking-[-0.02em] mb-4 sm:mb-5 text-[#1A1111]">
-                  {title}
+                <h2 className="font-extrabold uppercase text-[1.45rem] sm:text-3xl md:text-4xl leading-[1.08] tracking-[-0.02em] mb-4 sm:mb-5 text-[#1A1111] whitespace-pre-line">
+                  {title.replace(/Les F\.A\.B\.,[ \t]+/i, 'Les F.A.B.\n')}
                 </h2>
 
                 {/* Interactive Tabs */}

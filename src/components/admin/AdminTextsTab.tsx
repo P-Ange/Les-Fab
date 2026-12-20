@@ -305,6 +305,8 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
               label="Titre section cercles (Étape 01)"
               value={draft.branding.ecosystemSectionTitle}
               onChange={(v) => updateBranding('ecosystemSectionTitle', v)}
+              multiline
+              rows={2}
               fullWidth
             />
             <TextField
