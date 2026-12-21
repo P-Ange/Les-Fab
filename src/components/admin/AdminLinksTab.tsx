@@ -361,20 +361,6 @@ export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
             <button
               type="button"
               role="tab"
-              aria-selected={categoryFilter === 'outils'}
-              onClick={() => setCategoryFilter('outils')}
-              className={`pop-btn px-3 min-h-[38px] rounded-md text-[11px] font-extrabold uppercase inline-flex items-center gap-1.5 cursor-pointer ${
-                categoryFilter === 'outils'
-                  ? 'bg-[#3E2A2A] text-[#FDF7F4]'
-                  : 'bg-[#FDF7F4] text-[#1A1111]'
-              }`}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              Outils ({draft.quickAccessItems.filter((i) => i.category === 'outils').length})
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={categoryFilter === 'liens'}
               onClick={() => setCategoryFilter('liens')}
               className={`pop-btn px-3 min-h-[38px] rounded-md text-[11px] font-extrabold uppercase inline-flex items-center gap-1.5 cursor-pointer ${
@@ -385,6 +371,20 @@ export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
             >
               <Link2 className="w-3.5 h-3.5" />
               Liens ({draft.quickAccessItems.filter((i) => i.category === 'liens').length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={categoryFilter === 'outils'}
+              onClick={() => setCategoryFilter('outils')}
+              className={`pop-btn px-3 min-h-[38px] rounded-md text-[11px] font-extrabold uppercase inline-flex items-center gap-1.5 cursor-pointer ${
+                categoryFilter === 'outils'
+                  ? 'bg-[#3E2A2A] text-[#FDF7F4]'
+                  : 'bg-[#FDF7F4] text-[#1A1111]'
+              }`}
+            >
+              <Wrench className="w-3.5 h-3.5" />
+              Outils ({draft.quickAccessItems.filter((i) => i.category === 'outils').length})
             </button>
           </div>
         </div>

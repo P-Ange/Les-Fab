@@ -91,24 +91,24 @@ export function Header({
             type="button"
             onClick={() => {
               setMenuOpen(false);
-              onOpenQuickAccess('outils');
-            }}
-            className="pop-btn bg-[#FDF7F4] text-[#1A1111] px-2.5 sm:px-3.5 h-9 sm:h-10 rounded-lg text-[10.5px] sm:text-[11px] md:text-[12px] font-extrabold tracking-[0.04em] uppercase inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Wrench className="w-3.5 h-3.5 stroke-[2.5] hidden sm:inline-block" aria-hidden="true" />
-            <span>{uiTexts.headerToolsButton}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
               onOpenQuickAccess('liens');
             }}
             className="pop-btn bg-[#D3A192] text-[#1A1111] px-2.5 sm:px-3.5 h-9 sm:h-10 rounded-lg text-[10.5px] sm:text-[11px] md:text-[12px] font-extrabold tracking-[0.04em] uppercase inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Link2 className="w-3.5 h-3.5 stroke-[2.5] hidden sm:inline-block" aria-hidden="true" />
             <span>{uiTexts.headerLinksButton}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenQuickAccess('outils');
+            }}
+            className="pop-btn bg-[#FDF7F4] text-[#1A1111] px-2.5 sm:px-3.5 h-9 sm:h-10 rounded-lg text-[10.5px] sm:text-[11px] md:text-[12px] font-extrabold tracking-[0.04em] uppercase inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Wrench className="w-3.5 h-3.5 stroke-[2.5] hidden sm:inline-block" aria-hidden="true" />
+            <span>{uiTexts.headerToolsButton}</span>
           </button>
 
           <button
@@ -151,23 +151,23 @@ export function Header({
               type="button"
               onClick={() => {
                 setMenuOpen(false);
-                onOpenQuickAccess('outils');
-              }}
-              className="pop-btn bg-[#FDF7F4] text-[#1A1111] rounded-lg px-3 min-h-[46px] flex items-center justify-center gap-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.05em] cursor-pointer"
-            >
-              <Wrench className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-              <span>{uiTexts.headerToolsButton}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
                 onOpenQuickAccess('liens');
               }}
               className="pop-btn bg-[#D3A192] text-[#1A1111] rounded-lg px-3 min-h-[46px] flex items-center justify-center gap-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.05em] cursor-pointer"
             >
               <Link2 className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
               <span>{uiTexts.headerLinksButton}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenQuickAccess('outils');
+              }}
+              className="pop-btn bg-[#FDF7F4] text-[#1A1111] rounded-lg px-3 min-h-[46px] flex items-center justify-center gap-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.05em] cursor-pointer"
+            >
+              <Wrench className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+              <span>{uiTexts.headerToolsButton}</span>
             </button>
           </div>
         </nav>

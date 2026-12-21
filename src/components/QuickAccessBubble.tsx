@@ -131,20 +131,6 @@ export function QuickAccessBubble({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={activeTab === 'outils'}
-                  onClick={() => onChangeTab('outils')}
-                  className={`pop-btn min-h-[44px] px-3 rounded-lg text-[12px] font-extrabold uppercase inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                    activeTab === 'outils'
-                      ? 'bg-[#D3A192] text-[#1A1111]'
-                      : 'bg-[#FDF7F4] text-[#1A1111]'
-                  }`}
-                >
-                  <Wrench className="w-3.5 h-3.5" />
-                  {uiTexts.drawerToolsTitle} ({toolsCount})
-                </button>
-                <button
-                  type="button"
-                  role="tab"
                   aria-selected={activeTab === 'liens'}
                   onClick={() => onChangeTab('liens')}
                   className={`pop-btn min-h-[44px] px-3 rounded-lg text-[12px] font-extrabold uppercase inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
@@ -155,6 +141,20 @@ export function QuickAccessBubble({
                 >
                   <Link2 className="w-3.5 h-3.5" />
                   {uiTexts.drawerLinksTitle} ({linksCount})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'outils'}
+                  onClick={() => onChangeTab('outils')}
+                  className={`pop-btn min-h-[44px] px-3 rounded-lg text-[12px] font-extrabold uppercase inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                    activeTab === 'outils'
+                      ? 'bg-[#D3A192] text-[#1A1111]'
+                      : 'bg-[#FDF7F4] text-[#1A1111]'
+                  }`}
+                >
+                  <Wrench className="w-3.5 h-3.5" />
+                  {uiTexts.drawerToolsTitle} ({toolsCount})
                 </button>
               </div>
 

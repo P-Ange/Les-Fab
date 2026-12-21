@@ -72,19 +72,19 @@ export function Footer({
                 <li>
                   <button
                     type="button"
-                    onClick={() => onOpenQuickAccess('outils')}
+                    onClick={() => onOpenQuickAccess('liens')}
                     className="hover:text-[#F1D1C8] transition-colors text-left py-0.5 cursor-pointer"
                   >
-                    {uiTexts.footerQuickTools}
+                    {uiTexts.footerQuickLinks}
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => onOpenQuickAccess('liens')}
+                    onClick={() => onOpenQuickAccess('outils')}
                     className="hover:text-[#F1D1C8] transition-colors text-left py-0.5 cursor-pointer"
                   >
-                    {uiTexts.footerQuickLinks}
+                    {uiTexts.footerQuickTools}
                   </button>
                 </li>
               </ul>
