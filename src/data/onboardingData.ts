@@ -1,7 +1,7 @@
 export type StepPhase = 'fondations' | 'acces' | 'formation';
 
 /**
- * Lien YouTube unique affiché en popup sur le bouton « Voir la vidéo tutoriel » (Étape 02).
+ * Lien YouTube unique affiché en popup sur le bouton « Voir la vidéo tutoriel » (Étape 03).
  * Formats acceptés : https://www.youtube.com/watch?v=..., https://youtu.be/..., /shorts/ ou /embed/.
  */
 export const TELEGRAM_YOUTUBE_URL = '';
@@ -231,8 +231,27 @@ export const TELEGRAM_CHAPTERS: TelegramChapter[] = [
 
 export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
-    id: 1,
+    id: 15,
     code: '01',
+    phase: 'fondations',
+    phaseLabel: 'Fondations',
+    title: 'Installer l’application Les F.A.B.',
+    subtitle: 'Ajoutez le portail sur votre écran d’accueil dès maintenant.',
+    estimatedTime: '1 min',
+    description:
+      'Pour garder tout votre parcours, vos outils et vos liens à portée de main (même hors ligne), installez le portail sur votre téléphone ou votre ordinateur grâce au bouton « Installer App » tout en haut du site.',
+    extendedExplanation:
+      'Une fois installée, l’application s’ouvre en plein écran depuis votre écran d’accueil — rapide, claire et toujours disponible sans avoir à retrouver le lien dans vos messages.',
+    keyPoints: [
+      'Cliquez sur « Installer App » en haut de l’écran (ou sur le bouton ci-dessous).',
+      'Sur iPhone / iPad (Safari) : Partager → Sur l’écran d’accueil.',
+      'Sur Android (Chrome) : Menu ⋮ → Installer l’application.',
+    ],
+    actionLabel: 'Installer App',
+  },
+  {
+    id: 1,
+    code: '02',
     phase: 'fondations',
     phaseLabel: 'Fondations',
     title: 'Présentation : Les F.A.B., True Essence & Inspyr',
@@ -252,7 +271,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 2,
-    code: '02',
+    code: '03',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Télécharger Telegram',
@@ -275,7 +294,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 3,
-    code: '03',
+    code: '04',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Demande d’accès · Groupe Les F.A.B.',
@@ -284,21 +303,19 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     description:
       'Une fois Telegram installé et votre profil configuré avec votre vrai prénom, envoyez votre demande pour intégrer le groupe privé Les F.A.B.',
     extendedExplanation:
-      'C’est votre espace de proximité pour poser vos questions, partager vos avancées, recevoir les astuces terrain et célébrer les réussites du collectif. Utilisez le modèle de message ci-dessous pour vous présenter chaleureusement auprès de votre référent.',
+      'C’est votre espace de proximité pour poser vos questions, partager vos avancées, recevoir les astuces terrain et célébrer les réussites du collectif. Présentez-vous chaleureusement auprès de votre référent dès votre arrivée.',
     keyPoints: [
       'Précisez votre prénom, nom et le nom de votre parrain / marraine.',
       'Pensez à ajouter une photo de profil claire avant d’envoyer la demande.',
       'Présentez-vous en deux phrases dès votre validation dans le groupe.',
     ],
     actionLabel: 'Rejoindre le Groupe',
-    actionType: 'template',
-    templateText:
-      'Bonjour l’équipe Les F.A.B., je viens de rejoindre l’aventure Chogan avec [Nom du parrain] et je souhaite intégrer le groupe Telegram Les F.A.B. Merci et à très vite !',
+    actionType: 'link',
     resourceUrl: '',
   },
   {
     id: 4,
-    code: '04',
+    code: '05',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Demande d’accès · Point Info (Inspyr)',
@@ -320,7 +337,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 5,
-    code: '05',
+    code: '06',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Demande d’accès · Cercle True Essence',
@@ -342,7 +359,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 6,
-    code: '06',
+    code: '07',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Demande d’accès au Drive Les F.A.B.',
@@ -363,7 +380,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 7,
-    code: '07',
+    code: '08',
     phase: 'acces',
     phaseLabel: 'Connexion & Accès',
     title: 'Application Inspyr & code sponsor Chogan',
@@ -384,7 +401,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 8,
-    code: '08',
+    code: '09',
     phase: 'formation',
     phaseLabel: 'Formation & Lancement',
     title: 'Démarrage Formation Inspyr',
@@ -402,7 +419,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 9,
-    code: '09',
+    code: '10',
     phase: 'formation',
     phaseLabel: 'Formation & Lancement',
     title: 'Zoom de démarrage à voir en replay',
@@ -423,8 +440,23 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     resourceUrl: '',
   },
   {
+    id: 11,
+    code: '11',
+    phase: 'formation',
+    phaseLabel: 'Formation & Lancement',
+    title: 'Suite formation',
+    subtitle: 'Poursuivez votre montée en compétence étape par étape.',
+    estimatedTime: '',
+    description:
+      'Cochez chaque module au fur et à mesure de votre progression.',
+    extendedExplanation: '',
+    keyPoints: [],
+    actionLabel: '',
+    actionType: 'checklist',
+  },
+  {
     id: 10,
-    code: '10',
+    code: '12',
     phase: 'formation',
     phaseLabel: 'Formation & Lancement',
     title: 'J+7 / J+10 · Visio avec votre manager',
@@ -445,19 +477,63 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     imageAlt: 'Ordinateur portable ouvert sur une table en travertin lumineuse avec tasse et carnet',
   },
   {
-    id: 11,
-    code: '11',
+    id: 12,
+    code: '13',
     phase: 'formation',
     phaseLabel: 'Formation & Lancement',
-    title: 'Suite formation',
-    subtitle: 'Poursuivez votre montée en compétence étape par étape.',
+    title: 'Liens Équipe sur Facebook',
+    subtitle: 'Les rendez-vous en direct de True Essence et d’Inspyr.',
+    estimatedTime: '2 min',
+    description:
+      'Rejoignez les espaces Facebook dédiés pour suivre les lives d’équipe, participer aux temps forts en direct et retrouver les replays quand vous le souhaitez.',
+    extendedExplanation:
+      'Les lives True Essence et Inspyr complètent vos formations : partages d’expérience, actualités produit, conseils terrain et énergie collective chaque semaine.',
+    keyPoints: [
+      'Lives True Essence : dynamique multi-équipes et partages terrain.',
+      'Lives Inspyr : lancements officiels, méthodes et grands rendez-vous.',
+      'Activez les notifications des groupes pour ne manquer aucun direct.',
+    ],
+    actionType: 'link',
+    actionHint: 'Configurez vos deux liens Facebook depuis Administration → Liens.',
+  },
+  {
+    id: 13,
+    code: '14',
+    phase: 'formation',
+    phaseLabel: 'Formation & Lancement',
+    title: 'Application Bloom · Diagnostic olfactif',
+    subtitle: 'Exclusivité Les F.A.B. · Révélez la signature olfactive de chaque client en quelques cartes.',
+    estimatedTime: '2 min',
+    description:
+      'En exclusivité pour notre équipe Les F.A.B., Bloom est notre application interactive de diagnostic olfactif dédiée à l’univers Chogan & Olfazeta. Faites passer un questionnaire guidé (complet en 15 cartes ou express en 5 cartes) pour révéler la grande famille olfactive de votre client et lui recommander 3 fragrances sur-mesure concentrées à 30% : une valeur sûre, une découverte et une audace.',
+    extendedExplanation:
+      'Conçue sur mesure pour nos rendez-vous individuels comme pour nos ateliers, cette exclusivité Les F.A.B. propose le choix d’univers (Pour Elle, Pour Lui, Unisexe ou Tous), un Mode Groupe avec QR Code, un catalogue des parfums intégré, l’historique de vos diagnostics sauvegardés et la génération directe d’une fiche PDF à envoyer par email. Vous pouvez l’installer sur votre écran d’accueil et même activer le mode sombre pour les ambiances tamisées.',
+    keyPoints: [
+      'Exclusivité réservée à notre équipe Les F.A.B.',
+      'Format Complet (15 cartes) ou Express (5 cartes en 1 minute) selon le moment.',
+      '3 coups de cœur à 30% d’extrait : valeur sûre, découverte et audace.',
+      'Mode Groupe avec QR Code, Catalogue des Parfums et Mode Démo intégré.',
+      'Génération de fiche PDF en direct et historique des diagnostics sauvegardés.',
+    ],
+    actionLabel: 'Ouvrir l’application Bloom',
+    actionType: 'link',
+    resourceUrl: 'https://olfactif-kiosque.ai.studio/',
+  },
+  {
+    id: 14,
+    code: '15',
+    phase: 'formation',
+    phaseLabel: 'Formation & Lancement',
+    title: 'Plateforme de Formation',
+    subtitle: 'Work In Progress ;)',
     estimatedTime: '',
     description:
-      'Cochez chaque module au fur et à mesure de votre progression.',
-    extendedExplanation: '',
-    keyPoints: [],
-    actionLabel: '',
-    actionType: 'checklist',
+      'Votre future plateforme de formation est en cours de préparation. Vous y retrouverez prochainement l’ensemble de vos parcours, vidéos et ressources structurées.',
+    extendedExplanation:
+      'En attendant son ouverture officielle, appuyez-vous sur les modules de l’étape 09, la suite formation et les lives d’équipe pour continuer à avancer sereinement.',
+    keyPoints: [
+      'Plateforme en cours de construction : ouverture annoncée sur Telegram.',
+    ],
   },
 ];
 

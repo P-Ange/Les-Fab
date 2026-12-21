@@ -9,15 +9,25 @@ interface HeaderProps {
   brandName: string;
   logoInkSrc?: string;
   uiTexts: SiteUiTexts;
+  isAppInstalled: boolean;
+  onTriggerInstall: () => void;
   onOpenQuickAccess: (tab: 'outils' | 'liens') => void;
 }
 
 /**
  * Mobile-first coral-salmon sticky header featuring the mandatory Les F.A.B.
- * logo badge, two distinct quick-access buttons (Outils / Liens), a compact
- * mobile menu drawer (≥44px touch targets), and a crisp 3-zone top bar on desktop.
+ * logo badge, clear Installer App button, two distinct quick-access buttons
+ * (Outils / Liens), a compact mobile menu drawer (≥44px touch targets), and a
+ * crisp 3-zone top bar on desktop.
  */
-export function Header({ brandName, logoInkSrc, uiTexts, onOpenQuickAccess }: HeaderProps) {
+export function Header({
+  brandName,
+  logoInkSrc,
+  uiTexts,
+  isAppInstalled,
+  onTriggerInstall,
+  onOpenQuickAccess,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
@@ -69,9 +79,13 @@ export function Header({ brandName, logoInkSrc, uiTexts, onOpenQuickAccess }: He
           ))}
         </nav>
 
-        {/* Zone 3: Install Web App icon + Two distinct category buttons (Outils / Liens) + Mobile hamburger */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <PWAInstallButton uiTexts={uiTexts} />
+        {/* Zone 3: Install App button + Two distinct category buttons (Outils / Liens) + Mobile hamburger */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <PWAInstallButton
+            uiTexts={uiTexts}
+            isInstalled={isAppInstalled}
+            onTriggerInstall={onTriggerInstall}
+          />
 
           <button
             type="button"

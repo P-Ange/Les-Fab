@@ -53,7 +53,7 @@ const IMAGE_SLOTS: {
   },
   {
     key: 'ecosystemPhoto',
-    label: 'Photo principale Étape 01 (Les 3 cercles)',
+    label: 'Photo principale Étape 02 (Les 3 cercles)',
     hint: 'Format horizontal 16:10 recommandé (PNG, JPG ou WebP — recadrage intégré).',
     previewBg: 'bg-[#FDF7F4]',
     defaultPreset: '16:10',

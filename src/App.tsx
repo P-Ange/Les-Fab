@@ -5,10 +5,13 @@ import { Footer } from './components/Footer';
 import { FormationAndLaunchSection } from './components/FormationAndLaunchSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { InstallAppSection } from './components/InstallAppSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallModal } from './components/PWAInstallModal';
 import { QuickAccessBubble } from './components/QuickAccessBubble';
 import { StepsTimelineSection } from './components/StepsTimelineSection';
 import { TelegramVideoModal } from './components/TelegramVideoModal';
+import { usePWAInstall } from './hooks/usePWAInstall';
 import {
   isSupabaseConfigured,
   loadPublishedContentFromSupabase,
@@ -91,8 +94,10 @@ export default function App() {
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isTelegramVideoOpen, setIsTelegramVideoOpen] = useState(false);
+  const [isInstallGuideOpen, setIsInstallGuideOpen] = useState(false);
   const [isQuickAccessOpen, setIsQuickAccessOpen] = useState(false);
   const [quickAccessTab, setQuickAccessTab] = useState<'outils' | 'liens'>('liens');
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
   useEffect(() => {
     saveOnboardingState(state);
@@ -257,6 +262,16 @@ export default function App() {
     setState({ ...DEFAULT_ONBOARDING_STATE });
   };
 
+  const handleTriggerInstall = async () => {
+    if (isInstallable) {
+      await install();
+      return;
+    }
+    setIsInstallGuideOpen(true);
+  };
+
+  const installStep = content.steps.find((s) => s.id === 15) ?? content.steps[0];
+
   return (
     /* Outer Chocolat profond canvas preserving the exact container framing */
     <div className="min-h-screen bg-[#3E2A2A] p-1.5 sm:p-4 md:p-5">
@@ -265,6 +280,8 @@ export default function App() {
           brandName={content.branding.brandName}
           logoInkSrc={content.images.logoInk}
           uiTexts={content.uiTexts}
+          isAppInstalled={isInstalled}
+          onTriggerInstall={() => void handleTriggerInstall()}
           onOpenQuickAccess={(tab) => handleOpenQuickAccess(tab)}
         />
 
@@ -273,6 +290,15 @@ export default function App() {
             scrollY={scrollY}
             branding={content.branding}
             logoLightSrc={content.images.logoLight}
+          />
+
+          <InstallAppSection
+            step={installStep}
+            uiTexts={content.uiTexts}
+            isStepCompleted={state.completedSteps.includes(15)}
+            isInstalled={isInstalled}
+            onTriggerInstall={() => void handleTriggerInstall()}
+            onToggleStep={() => handleToggleStep(15)}
           />
 
           <EcosystemSection
@@ -343,6 +369,13 @@ export default function App() {
         onClose={() => setIsQuickAccessOpen(false)}
         onChangeTab={setQuickAccessTab}
         onSaveCustomLink={handleSaveCustomLink}
+      />
+
+      <PWAInstallModal
+        isOpen={isInstallGuideOpen}
+        isIOS={isIOS}
+        uiTexts={content.uiTexts}
+        onClose={() => setIsInstallGuideOpen(false)}
       />
 
       <OfflineIndicator text={content.uiTexts.offlineBannerText} />

@@ -39,8 +39,15 @@ export interface SiteUiTexts {
   navVisioLabel: string;
   headerToolsButton: string;
   headerLinksButton: string;
+  headerInstallButton: string;
 
-  // Step 01 (Ecosystem)
+  // Step 01 (Install web app — id 15)
+  installStepHeaderLabel: string;
+  installStepButtonTodo: string;
+  installStepButtonDone: string;
+  installStepActionButton: string;
+
+  // Step 02 (Ecosystem — id 1)
   step01HeaderLabel: string;
   step01ButtonTodo: string;
   step01ButtonDone: string;
@@ -73,17 +80,35 @@ export interface SiteUiTexts {
   step09ButtonDone: string;
   step09ReplayButton: string;
 
-  // Step 10 (Visio)
+  // Step 10 (Visio — displayed after Suite formation as Étape 11)
   step10HeaderLabel: string;
   step10ButtonTodo: string;
   step10ButtonDone: string;
   visioAutosaveHint: string;
 
-  // Step 11 (Suite formation)
+  // Step 11 (Suite formation — displayed before Visio as Étape 10)
   step11HeaderLabel: string;
   step11ButtonTodo: string;
   step11ButtonDone: string;
   suiteModulePrefix: string;
+
+  // Step 12 (Facebook lives)
+  step12HeaderLabel: string;
+  step12ButtonTodo: string;
+  step12ButtonDone: string;
+  step12TrueEssenceButton: string;
+  step12InspyrButton: string;
+
+  // Step 13 (Application Bloom)
+  step13HeaderLabel: string;
+  step13ButtonTodo: string;
+  step13ButtonDone: string;
+  step13OpenButton: string;
+
+  // Step 14 (Plateforme de Formation WIP)
+  step14HeaderLabel: string;
+  step14ButtonTodo: string;
+  step14ButtonDone: string;
 
   // Bottom summary cards
   toolsCardTitle: string;
@@ -148,6 +173,9 @@ export interface SiteLinksConfig {
   telegramDownloadUrl: string;
   inspyrAppDownloadUrl: string;
   zoomReplayUrl: string;
+  facebookTrueEssenceUrl: string;
+  facebookInspyrUrl: string;
+  bloomAppUrl: string;
 }
 
 export interface SiteContent {
@@ -199,12 +227,18 @@ export const DEFAULT_UI_TEXTS: SiteUiTexts = {
   navVisioLabel: 'Visio',
   headerToolsButton: 'Outils',
   headerLinksButton: 'Liens',
+  headerInstallButton: 'Installer App',
 
-  step01HeaderLabel: 'Étape 01 · Présentation des cercles',
+  installStepHeaderLabel: 'Étape 01 · Installer l’application',
+  installStepButtonTodo: 'Marquer fait',
+  installStepButtonDone: 'Installée',
+  installStepActionButton: 'Installer App',
+
+  step01HeaderLabel: 'Étape 02 · Présentation des cercles',
   step01ButtonTodo: 'Marquer lue',
   step01ButtonDone: 'Validée',
 
-  step02HeaderLabel: 'Étape 02 · Telegram',
+  step02HeaderLabel: 'Étape 03 · Telegram',
   step02ButtonTodo: 'Marquer fait',
   step02ButtonDone: 'Installé',
   step02VideoButton: 'Voir la vidéo tutoriel',
@@ -219,16 +253,16 @@ export const DEFAULT_UI_TEXTS: SiteUiTexts = {
   stepCopiedTemplateLabel: 'Message copié !',
   stepChecklistButtonLabel: 'Ouvrir les Documents Inspyr',
 
-  step08HeaderLabel: 'Étape 08 · Formation Inspyr',
+  step08HeaderLabel: 'Étape 09 · Formation Inspyr',
   step08ButtonTodo: 'Valider l’étape',
   step08ButtonDone: 'Validée',
 
-  step09HeaderLabel: 'Étape 09 · Zoom',
+  step09HeaderLabel: 'Étape 10 · Zoom',
   step09ButtonTodo: 'Marquer vu',
   step09ButtonDone: 'Visionné',
   step09ReplayButton: 'Ouvrir le replay Zoom',
 
-  step10HeaderLabel: 'Étape 10 · Visio manager',
+  step10HeaderLabel: 'Étape 12 · Visio manager',
   step10ButtonTodo: 'Valider',
   step10ButtonDone: 'Visio validée',
   visioAutosaveHint: 'Enregistrées automatiquement dans votre navigateur',
@@ -237,6 +271,21 @@ export const DEFAULT_UI_TEXTS: SiteUiTexts = {
   step11ButtonTodo: 'Valider l’étape',
   step11ButtonDone: 'Validée',
   suiteModulePrefix: 'Module',
+
+  step12HeaderLabel: 'Étape 13 · Liens Facebook',
+  step12ButtonTodo: 'Valider',
+  step12ButtonDone: 'Validée',
+  step12TrueEssenceButton: 'Liens FB True Essence',
+  step12InspyrButton: 'Lien FB Inspyr',
+
+  step13HeaderLabel: 'Étape 14 · Application Bloom',
+  step13ButtonTodo: 'Valider',
+  step13ButtonDone: 'Validée',
+  step13OpenButton: 'Ouvrir l’application Bloom',
+
+  step14HeaderLabel: 'Étape 15 · Plateforme de Formation',
+  step14ButtonTodo: 'Valider',
+  step14ButtonDone: 'Validée',
 
   toolsCardTitle: 'Outils & Équipements',
   linksCardTitle: 'Liens Inspyr',
@@ -270,7 +319,7 @@ export const DEFAULT_UI_TEXTS: SiteUiTexts = {
   drawerCollapseBoardsPrefix: 'Masquer les',
   drawerCollapseBoardsSuffix: 'liens',
 
-  telegramModalEyebrow: 'Étape 02 · Tutoriel Telegram',
+  telegramModalEyebrow: 'Étape 03 · Tutoriel Telegram',
   telegramModalTitle: 'Installer & configurer Telegram',
   telegramModalYoutubeButton: 'Ouvrir sur YouTube',
   telegramModalEmptyTitle: 'Vidéo YouTube à configurer',
@@ -291,6 +340,9 @@ export const DEFAULT_LINKS: SiteLinksConfig = {
   telegramDownloadUrl: 'https://telegram.org/apps',
   inspyrAppDownloadUrl: '',
   zoomReplayUrl: '',
+  facebookTrueEssenceUrl: '',
+  facebookInspyrUrl: '',
+  bloomAppUrl: 'https://olfactif-kiosque.ai.studio/',
 };
 
 export function createDefaultSiteContent(): SiteContent {
@@ -364,6 +416,52 @@ export function mergeWithDefaultContent(partial: Partial<SiteContent> | null | u
         uiTexts[key] = value;
       }
     }
+    // Upgrade legacy default headers when Install App became Étape 01 and steps shifted by +1
+    if (uiTexts.step01HeaderLabel === 'Étape 01 · Présentation des cercles') {
+      uiTexts.step01HeaderLabel = base.uiTexts.step01HeaderLabel;
+    }
+    if (uiTexts.step02HeaderLabel === 'Étape 02 · Telegram') {
+      uiTexts.step02HeaderLabel = base.uiTexts.step02HeaderLabel;
+    }
+    if (uiTexts.step08HeaderLabel === 'Étape 08 · Formation Inspyr') {
+      uiTexts.step08HeaderLabel = base.uiTexts.step08HeaderLabel;
+    }
+    if (uiTexts.step09HeaderLabel === 'Étape 09 · Zoom') {
+      uiTexts.step09HeaderLabel = base.uiTexts.step09HeaderLabel;
+    }
+    if (
+      uiTexts.step11HeaderLabel === 'Étape 11 · Suite formation' ||
+      uiTexts.step11HeaderLabel === 'Étape 10 · Suite formation'
+    ) {
+      uiTexts.step11HeaderLabel = base.uiTexts.step11HeaderLabel;
+    }
+    if (
+      uiTexts.step10HeaderLabel === 'Étape 10 · Visio manager' ||
+      uiTexts.step10HeaderLabel === 'Étape 11 · Visio manager'
+    ) {
+      uiTexts.step10HeaderLabel = base.uiTexts.step10HeaderLabel;
+    }
+    if (
+      uiTexts.step12HeaderLabel === 'Étape 12 · Lives Facebook' ||
+      uiTexts.step12HeaderLabel === 'Étape 13 · Lives Facebook'
+    ) {
+      uiTexts.step12HeaderLabel = base.uiTexts.step12HeaderLabel;
+    }
+    if (uiTexts.step12TrueEssenceButton === 'Live True Essence') {
+      uiTexts.step12TrueEssenceButton = base.uiTexts.step12TrueEssenceButton;
+    }
+    if (uiTexts.step12InspyrButton === 'Live Inspyr') {
+      uiTexts.step12InspyrButton = base.uiTexts.step12InspyrButton;
+    }
+    if (uiTexts.step13HeaderLabel === 'Étape 13 · Application Bloom') {
+      uiTexts.step13HeaderLabel = base.uiTexts.step13HeaderLabel;
+    }
+    if (uiTexts.step14HeaderLabel === 'Étape 14 · Plateforme de Formation') {
+      uiTexts.step14HeaderLabel = base.uiTexts.step14HeaderLabel;
+    }
+    if (uiTexts.telegramModalEyebrow === 'Étape 02 · Tutoriel Telegram') {
+      uiTexts.telegramModalEyebrow = base.uiTexts.telegramModalEyebrow;
+    }
   }
 
   const incomingImages =
@@ -406,6 +504,23 @@ export function mergeWithDefaultContent(partial: Partial<SiteContent> | null | u
       (!incomingLinks.zoomReplayUrl.trim() || isSafeExternalUrl(incomingLinks.zoomReplayUrl))
         ? incomingLinks.zoomReplayUrl.trim()
         : base.links.zoomReplayUrl,
+    facebookTrueEssenceUrl:
+      typeof incomingLinks?.facebookTrueEssenceUrl === 'string' &&
+      (!incomingLinks.facebookTrueEssenceUrl.trim() ||
+        isSafeExternalUrl(incomingLinks.facebookTrueEssenceUrl))
+        ? incomingLinks.facebookTrueEssenceUrl.trim()
+        : base.links.facebookTrueEssenceUrl,
+    facebookInspyrUrl:
+      typeof incomingLinks?.facebookInspyrUrl === 'string' &&
+      (!incomingLinks.facebookInspyrUrl.trim() ||
+        isSafeExternalUrl(incomingLinks.facebookInspyrUrl))
+        ? incomingLinks.facebookInspyrUrl.trim()
+        : base.links.facebookInspyrUrl,
+    bloomAppUrl:
+      typeof incomingLinks?.bloomAppUrl === 'string' &&
+      (!incomingLinks.bloomAppUrl.trim() || isSafeExternalUrl(incomingLinks.bloomAppUrl))
+        ? incomingLinks.bloomAppUrl.trim() || base.links.bloomAppUrl
+        : base.links.bloomAppUrl,
   };
 
   const circles =
@@ -431,24 +546,91 @@ export function mergeWithDefaultContent(partial: Partial<SiteContent> | null | u
       ? base.steps.map((fallbackStep) => {
           const override = partial.steps?.find((s) => s.id === fallbackStep.id);
           if (!override) return fallbackStep;
+          const rawCode =
+            typeof override.code === 'string' && override.code.trim()
+              ? override.code.trim()
+              : fallbackStep.code;
+          const legacyCodeMap: Record<number, string[]> = {
+            1: ['01'],
+            2: ['02'],
+            3: ['03'],
+            4: ['04'],
+            5: ['05'],
+            6: ['06'],
+            7: ['07'],
+            8: ['08'],
+            9: ['09'],
+            10: ['10', '11'],
+            11: ['10', '11'],
+            12: ['12'],
+            13: ['13'],
+            14: ['14'],
+          };
+          const resolvedCode = legacyCodeMap[fallbackStep.id]?.includes(rawCode)
+            ? fallbackStep.code
+            : rawCode;
+          const legacyStep3Explanation =
+            typeof override.extendedExplanation === 'string'
+              ? override.extendedExplanation.replace(
+                  'Utilisez le modèle de message ci-dessous pour vous présenter chaleureusement auprès de votre référent.',
+                  'Présentez-vous chaleureusement auprès de votre référent dès votre arrivée.'
+                )
+              : fallbackStep.extendedExplanation;
+          const legacyStep14Explanation =
+            typeof override.extendedExplanation === 'string'
+              ? override.extendedExplanation.replace(
+                  'les modules de l’étape 08',
+                  'les modules de l’étape 09'
+                )
+              : fallbackStep.extendedExplanation;
+          const legacyStep14Description =
+            typeof override.description === 'string'
+              ? override.description.replace(/^Work In Progress\s*;?\)\s*[—–-]\s*/i, '')
+              : fallbackStep.description;
+          const legacyStep13Description =
+            typeof override.description === 'string'
+              ? override.description.replace(
+                  'Bloom est l’application interactive de diagnostic olfactif dédiée à l’univers Chogan & Olfazeta.',
+                  'En exclusivité pour notre équipe Les F.A.B., Bloom est notre application interactive de diagnostic olfactif dédiée à l’univers Chogan & Olfazeta.'
+                )
+              : fallbackStep.description;
           return {
             ...fallbackStep,
-            code: typeof override.code === 'string' && override.code.trim() ? override.code.trim() : fallbackStep.code,
+            code: resolvedCode,
             phaseLabel:
               typeof override.phaseLabel === 'string' ? override.phaseLabel : fallbackStep.phaseLabel,
             estimatedTime:
               typeof override.estimatedTime === 'string' ? override.estimatedTime : fallbackStep.estimatedTime,
-            title: typeof override.title === 'string' ? override.title : fallbackStep.title,
+            title:
+              typeof override.title === 'string'
+                ? fallbackStep.id === 12 && override.title === 'Lives équipe sur Facebook'
+                  ? fallbackStep.title
+                  : override.title
+                : fallbackStep.title,
             subtitle:
-              typeof override.subtitle === 'string' ? override.subtitle : fallbackStep.subtitle,
+              typeof override.subtitle === 'string'
+                ? fallbackStep.id === 13 &&
+                  override.subtitle ===
+                    'Révélez la signature olfactive de chaque client en quelques cartes.'
+                  ? fallbackStep.subtitle
+                  : override.subtitle
+                : fallbackStep.subtitle,
             description:
-              typeof override.description === 'string'
-                ? override.description
-                : fallbackStep.description,
+              fallbackStep.id === 13
+                ? legacyStep13Description
+                : fallbackStep.id === 14
+                  ? legacyStep14Description
+                  : typeof override.description === 'string'
+                    ? override.description
+                    : fallbackStep.description,
             extendedExplanation:
-              typeof override.extendedExplanation === 'string'
-                ? override.extendedExplanation
-                : fallbackStep.extendedExplanation,
+              fallbackStep.id === 3
+                ? legacyStep3Explanation
+                : fallbackStep.id === 14
+                  ? legacyStep14Explanation
+                  : typeof override.extendedExplanation === 'string'
+                    ? override.extendedExplanation
+                    : fallbackStep.extendedExplanation,
             keyPoints: Array.isArray(override.keyPoints)
               ? override.keyPoints.filter((pt): pt is string => typeof pt === 'string')
               : fallbackStep.keyPoints,
@@ -461,9 +643,11 @@ export function mergeWithDefaultContent(partial: Partial<SiteContent> | null | u
                 ? override.actionHint
                 : fallbackStep.actionHint,
             templateText:
-              typeof override.templateText === 'string'
-                ? override.templateText
-                : fallbackStep.templateText,
+              fallbackStep.id === 3
+                ? undefined
+                : typeof override.templateText === 'string'
+                  ? override.templateText
+                  : fallbackStep.templateText,
             resourceUrl:
               typeof override.resourceUrl === 'string' &&
               (!override.resourceUrl.trim() || isSafeExternalUrl(override.resourceUrl))
@@ -574,7 +758,9 @@ export function resolveStepActionUrl(
       ? content.links.inspyrAppDownloadUrl
       : stepId === 9
         ? content.links.zoomReplayUrl
-        : step?.resourceUrl ?? '';
+        : stepId === 13
+          ? content.links.bloomAppUrl
+          : step?.resourceUrl ?? '';
   if (central && isSafeExternalUrl(central)) return central;
   const legacyStep = step?.resourceUrl ?? '';
   if (legacyStep && isSafeExternalUrl(legacyStep)) return legacyStep;

@@ -50,11 +50,11 @@ export function AdminModulesTab({ draft, onChange }: AdminModulesTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* Step 08: Formation Inspyr modules */}
+      {/* Step 09: Formation Inspyr modules */}
       <section className="pop-box-lg rounded-2xl bg-[#FDF7F4] text-[#1A1111] overflow-hidden">
         <div className="bg-[#F1D1C8] text-[#1A1111] px-4 sm:px-6 py-3 border-b-2 border-[#1A1111]">
           <h2 className="font-extrabold uppercase text-[13px] tracking-[0.06em] text-[#1A1111]">
-            Étape 08 · Modules Formation Inspyr
+            Étape 09 · Modules Formation Inspyr
           </h2>
         </div>
         <div className="p-4 sm:p-6 space-y-3">

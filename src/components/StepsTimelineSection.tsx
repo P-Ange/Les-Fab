@@ -310,7 +310,7 @@ export function StepsTimelineSection({
                           ))}
                         </ul>
 
-                        {step.actionType === 'template' && step.templateText && (
+                        {step.id !== 3 && step.actionType === 'template' && step.templateText && (
                           <div className="pt-3 border-t-2 border-[#1A1111]/15 space-y-2.5">
                             <p className="text-[12px] font-semibold text-[#3E2A2A] italic">
                               « {step.templateText} »
@@ -329,6 +329,7 @@ export function StepsTimelineSection({
                         )}
 
                         {step.actionType === 'link' &&
+                          step.id !== 3 &&
                           step.id !== 4 &&
                           step.id !== 5 &&
                           step.id !== 6 && (
@@ -347,18 +348,6 @@ export function StepsTimelineSection({
                                 Administration → Liens en bas de page.
                               </p>
                             )}
-                          </div>
-                        )}
-
-                        {step.actionType === 'checklist' && (
-                          <div className="pt-3 border-t-2 border-[#1A1111]/15">
-                            <button
-                              type="button"
-                              onClick={() => onOpenQuickAccess('liens')}
-                              className="pop-btn bg-[#D3A192] text-[#1A1111] px-4 py-2 rounded-lg text-[11px] font-extrabold uppercase cursor-pointer"
-                            >
-                              {content.uiTexts.stepChecklistButtonLabel}
-                            </button>
                           </div>
                         )}
                       </div>

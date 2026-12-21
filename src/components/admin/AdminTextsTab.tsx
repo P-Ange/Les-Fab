@@ -152,7 +152,7 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
       <p className="text-[12.5px] font-semibold text-[#E8C5B8] px-1">
         Modifiez ci-dessous l’ensemble des textes du portail (en-tête, accueil, cercles,
         étapes, boutons, tiroir, fenêtres et pied de page). Pour les titres et textes
-        détaillés des étapes 02 à 11, ouvrez l’onglet <strong className="text-[#FDF7F4]">Étapes</strong>.
+        détaillés des étapes 01 à 15, ouvrez l’onglet <strong className="text-[#FDF7F4]">Étapes</strong>.
       </p>
 
       {/* 1. Header, navigation & browser tab title */}
@@ -198,6 +198,12 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
             label="Menu 4 (ancre Visio)"
             value={draft.uiTexts.navVisioLabel}
             onChange={(v) => updateUi('navVisioLabel', v)}
+          />
+          <TextField
+            id="ui-header-install"
+            label="Bouton Installer App (en-tête)"
+            value={draft.uiTexts.headerInstallButton}
+            onChange={(v) => updateUi('headerInstallButton', v)}
           />
           <TextField
             id="ui-header-tools"
@@ -272,9 +278,9 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
         </div>
       </AccordionSection>
 
-      {/* 3. Step 01 & 3 circles */}
+      {/* 3. Step 02 & 3 circles */}
       <AccordionSection
-        title="Étape 01 · Présentation des 3 cercles"
+        title="Étape 02 · Présentation des 3 cercles"
         subtitle="En-tête, titre, note de bas de carte et fiches Les F.A.B., True Essence & Inspyr"
         isOpen={openSections.includes('circles')}
         onToggle={() => toggleSection('circles')}
@@ -283,26 +289,26 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <TextField
               id="ui-step01-header"
-              label="Libellé bandeau Étape 01"
+              label="Libellé bandeau Étape 02"
               value={draft.uiTexts.step01HeaderLabel}
               onChange={(v) => updateUi('step01HeaderLabel', v)}
               fullWidth
             />
             <TextField
               id="ui-step01-todo"
-              label="Bouton à faire (Étape 01)"
+              label="Bouton à faire (Étape 02)"
               value={draft.uiTexts.step01ButtonTodo}
               onChange={(v) => updateUi('step01ButtonTodo', v)}
             />
             <TextField
               id="ui-step01-done"
-              label="Bouton validé (Étape 01)"
+              label="Bouton validé (Étape 02)"
               value={draft.uiTexts.step01ButtonDone}
               onChange={(v) => updateUi('step01ButtonDone', v)}
             />
             <TextField
               id="txt-eco-title"
-              label="Titre section cercles (Étape 01)"
+              label="Titre section cercles (Étape 02)"
               value={draft.branding.ecosystemSectionTitle}
               onChange={(v) => updateBranding('ecosystemSectionTitle', v)}
               multiline
@@ -311,7 +317,7 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
             />
             <TextField
               id="txt-eco-note"
-              label="Note en bas de la carte Étape 01"
+              label="Note en bas de la carte Étape 02"
               value={draft.branding.ecosystemFooterNote}
               onChange={(v) => updateBranding('ecosystemFooterNote', v)}
               fullWidth
@@ -380,19 +386,53 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
       {/* 4. Steps labels, buttons & bottom cards */}
       <AccordionSection
         title="Libellés des étapes, boutons & cartes du bas"
-        subtitle="Bandeaux Étapes 02–11, boutons Valider / Détails / Copier, bloc notes et titres Outils / Liens"
+        subtitle="Bandeaux Étapes 01 & 03–15, boutons Valider / Détails, bloc notes et titres Liens / Outils"
         isOpen={openSections.includes('steps-ui')}
         onToggle={() => toggleSection('steps-ui')}
       >
         <div className="space-y-6">
           <div className="space-y-3">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#3E2A2A]">
-              Étape 02 · Telegram
+              Étape 01 · Installer l’application
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <TextField
+                id="ui-install-header"
+                label="Libellé bandeau Étape 01"
+                value={draft.uiTexts.installStepHeaderLabel}
+                onChange={(v) => updateUi('installStepHeaderLabel', v)}
+                fullWidth
+              />
+              <TextField
+                id="ui-install-action"
+                label="Bouton Installer App (Étape 01)"
+                value={draft.uiTexts.installStepActionButton}
+                onChange={(v) => updateUi('installStepActionButton', v)}
+                fullWidth
+              />
+              <TextField
+                id="ui-install-todo"
+                label="Bouton à faire"
+                value={draft.uiTexts.installStepButtonTodo}
+                onChange={(v) => updateUi('installStepButtonTodo', v)}
+              />
+              <TextField
+                id="ui-install-done"
+                label="Bouton validé"
+                value={draft.uiTexts.installStepButtonDone}
+                onChange={(v) => updateUi('installStepButtonDone', v)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-4 border-t-2 border-[#1A1111]/12">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#3E2A2A]">
+              Étape 03 · Telegram
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <TextField
                 id="ui-s2-header"
-                label="Libellé bandeau Étape 02"
+                label="Libellé bandeau Étape 03"
                 value={draft.uiTexts.step02HeaderLabel}
                 onChange={(v) => updateUi('step02HeaderLabel', v)}
                 fullWidth
@@ -426,7 +466,7 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
 
           <div className="space-y-3 pt-4 border-t-2 border-[#1A1111]/12">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#3E2A2A]">
-              Étapes 03 à 07 · Libellés communs
+              Étapes 04 à 08 · Libellés communs
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <TextField
@@ -434,12 +474,6 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
                 label="Préfixe (ex. Étape)"
                 value={draft.uiTexts.stepPrefix}
                 onChange={(v) => updateUi('stepPrefix', v)}
-              />
-              <TextField
-                id="ui-step-checklist"
-                label="Bouton Documents Inspyr"
-                value={draft.uiTexts.stepChecklistButtonLabel}
-                onChange={(v) => updateUi('stepChecklistButtonLabel', v)}
               />
               <TextField
                 id="ui-step-todo"
@@ -465,55 +499,43 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
                 value={draft.uiTexts.stepHideDetailsLabel}
                 onChange={(v) => updateUi('stepHideDetailsLabel', v)}
               />
-              <TextField
-                id="ui-step-copy"
-                label="Bouton copier message"
-                value={draft.uiTexts.stepCopyTemplateLabel}
-                onChange={(v) => updateUi('stepCopyTemplateLabel', v)}
-              />
-              <TextField
-                id="ui-step-copied"
-                label="Confirmation message copié"
-                value={draft.uiTexts.stepCopiedTemplateLabel}
-                onChange={(v) => updateUi('stepCopiedTemplateLabel', v)}
-              />
             </div>
           </div>
 
           <div className="space-y-3 pt-4 border-t-2 border-[#1A1111]/12">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#3E2A2A]">
-              Étapes 08 à 11 · Formation, Zoom, Visio & Suite
+              Étapes 09 à 15 · Formation, Zoom, Suite, Visio, Lives, Bloom &amp; Plateforme
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <TextField
                 id="txt-form-title"
-                label="Titre section formation (Étape 08)"
+                label="Titre section formation (Étape 09)"
                 value={draft.branding.formationSectionTitle}
                 onChange={(v) => updateBranding('formationSectionTitle', v)}
                 fullWidth
               />
               <TextField
                 id="ui-s8-header"
-                label="Libellé bandeau Étape 08"
+                label="Libellé bandeau Étape 09"
                 value={draft.uiTexts.step08HeaderLabel}
                 onChange={(v) => updateUi('step08HeaderLabel', v)}
                 fullWidth
               />
               <TextField
                 id="ui-s8-todo"
-                label="Bouton à faire (Étape 08)"
+                label="Bouton à faire (Étape 09)"
                 value={draft.uiTexts.step08ButtonTodo}
                 onChange={(v) => updateUi('step08ButtonTodo', v)}
               />
               <TextField
                 id="ui-s8-done"
-                label="Bouton validé (Étape 08)"
+                label="Bouton validé (Étape 09)"
                 value={draft.uiTexts.step08ButtonDone}
                 onChange={(v) => updateUi('step08ButtonDone', v)}
               />
               <TextField
                 id="ui-s9-header"
-                label="Libellé bandeau Étape 09"
+                label="Libellé bandeau Étape 10"
                 value={draft.uiTexts.step09HeaderLabel}
                 onChange={(v) => updateUi('step09HeaderLabel', v)}
               />
@@ -525,26 +547,50 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
               />
               <TextField
                 id="ui-s9-todo"
-                label="Bouton à voir (Étape 09)"
+                label="Bouton à voir (Étape 10)"
                 value={draft.uiTexts.step09ButtonTodo}
                 onChange={(v) => updateUi('step09ButtonTodo', v)}
               />
               <TextField
                 id="ui-s9-done"
-                label="Bouton vu (Étape 09)"
+                label="Bouton vu (Étape 10)"
                 value={draft.uiTexts.step09ButtonDone}
                 onChange={(v) => updateUi('step09ButtonDone', v)}
               />
               <TextField
+                id="ui-s11-header"
+                label="Libellé bandeau Étape 11 (Suite formation)"
+                value={draft.uiTexts.step11HeaderLabel}
+                onChange={(v) => updateUi('step11HeaderLabel', v)}
+              />
+              <TextField
+                id="ui-suite-prefix"
+                label="Préfixe des éléments (ex. Module)"
+                value={draft.uiTexts.suiteModulePrefix}
+                onChange={(v) => updateUi('suiteModulePrefix', v)}
+              />
+              <TextField
+                id="ui-s11-todo"
+                label="Bouton à faire (Suite formation)"
+                value={draft.uiTexts.step11ButtonTodo}
+                onChange={(v) => updateUi('step11ButtonTodo', v)}
+              />
+              <TextField
+                id="ui-s11-done"
+                label="Bouton validé (Suite formation)"
+                value={draft.uiTexts.step11ButtonDone}
+                onChange={(v) => updateUi('step11ButtonDone', v)}
+              />
+              <TextField
                 id="ui-s10-header"
-                label="Libellé bandeau Étape 10"
+                label="Libellé bandeau Étape 12 (Visio manager)"
                 value={draft.uiTexts.step10HeaderLabel}
                 onChange={(v) => updateUi('step10HeaderLabel', v)}
                 fullWidth
               />
               <TextField
                 id="txt-visio-title"
-                label="Titre Étape 10 (Visio manager)"
+                label="Titre Visio manager"
                 value={draft.branding.visioTitle}
                 onChange={(v) => updateBranding('visioTitle', v)}
               />
@@ -556,13 +602,13 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
               />
               <TextField
                 id="ui-s10-todo"
-                label="Bouton à faire (Étape 10)"
+                label="Bouton à faire (Visio manager)"
                 value={draft.uiTexts.step10ButtonTodo}
                 onChange={(v) => updateUi('step10ButtonTodo', v)}
               />
               <TextField
                 id="ui-s10-done"
-                label="Bouton validé (Étape 10)"
+                label="Bouton validé (Visio manager)"
                 value={draft.uiTexts.step10ButtonDone}
                 onChange={(v) => updateUi('step10ButtonDone', v)}
               />
@@ -581,48 +627,98 @@ export function AdminTextsTab({ draft, onChange }: AdminTextsTabProps) {
                 fullWidth
               />
               <TextField
-                id="ui-s11-header"
-                label="Libellé bandeau Étape 11"
-                value={draft.uiTexts.step11HeaderLabel}
-                onChange={(v) => updateUi('step11HeaderLabel', v)}
+                id="ui-s12-header"
+                label="Libellé bandeau Étape 13 (Liens Facebook)"
+                value={draft.uiTexts.step12HeaderLabel}
+                onChange={(v) => updateUi('step12HeaderLabel', v)}
+                fullWidth
               />
               <TextField
-                id="ui-suite-prefix"
-                label="Préfixe des éléments (ex. Module)"
-                value={draft.uiTexts.suiteModulePrefix}
-                onChange={(v) => updateUi('suiteModulePrefix', v)}
+                id="ui-s12-te"
+                label="Bouton Liens FB True Essence"
+                value={draft.uiTexts.step12TrueEssenceButton}
+                onChange={(v) => updateUi('step12TrueEssenceButton', v)}
               />
               <TextField
-                id="ui-s11-todo"
-                label="Bouton à faire (Étape 11)"
-                value={draft.uiTexts.step11ButtonTodo}
-                onChange={(v) => updateUi('step11ButtonTodo', v)}
+                id="ui-s12-inspyr"
+                label="Bouton Lien FB Inspyr"
+                value={draft.uiTexts.step12InspyrButton}
+                onChange={(v) => updateUi('step12InspyrButton', v)}
               />
               <TextField
-                id="ui-s11-done"
-                label="Bouton validé (Étape 11)"
-                value={draft.uiTexts.step11ButtonDone}
-                onChange={(v) => updateUi('step11ButtonDone', v)}
+                id="ui-s12-todo"
+                label="Bouton à faire (Étape 13)"
+                value={draft.uiTexts.step12ButtonTodo}
+                onChange={(v) => updateUi('step12ButtonTodo', v)}
+              />
+              <TextField
+                id="ui-s12-done"
+                label="Bouton validé (Étape 13)"
+                value={draft.uiTexts.step12ButtonDone}
+                onChange={(v) => updateUi('step12ButtonDone', v)}
+              />
+              <TextField
+                id="ui-s13-header"
+                label="Libellé bandeau Étape 14 (Bloom)"
+                value={draft.uiTexts.step13HeaderLabel}
+                onChange={(v) => updateUi('step13HeaderLabel', v)}
+              />
+              <TextField
+                id="ui-s13-open"
+                label="Bouton ouvrir Bloom"
+                value={draft.uiTexts.step13OpenButton}
+                onChange={(v) => updateUi('step13OpenButton', v)}
+              />
+              <TextField
+                id="ui-s13-todo"
+                label="Bouton à faire (Étape 14)"
+                value={draft.uiTexts.step13ButtonTodo}
+                onChange={(v) => updateUi('step13ButtonTodo', v)}
+              />
+              <TextField
+                id="ui-s13-done"
+                label="Bouton validé (Étape 14)"
+                value={draft.uiTexts.step13ButtonDone}
+                onChange={(v) => updateUi('step13ButtonDone', v)}
+              />
+              <TextField
+                id="ui-s14-header"
+                label="Libellé bandeau Étape 15 (Plateforme)"
+                value={draft.uiTexts.step14HeaderLabel}
+                onChange={(v) => updateUi('step14HeaderLabel', v)}
+                fullWidth
+              />
+              <TextField
+                id="ui-s14-todo"
+                label="Bouton à faire (Étape 15)"
+                value={draft.uiTexts.step14ButtonTodo}
+                onChange={(v) => updateUi('step14ButtonTodo', v)}
+              />
+              <TextField
+                id="ui-s14-done"
+                label="Bouton validé (Étape 15)"
+                value={draft.uiTexts.step14ButtonDone}
+                onChange={(v) => updateUi('step14ButtonDone', v)}
               />
             </div>
           </div>
 
           <div className="space-y-3 pt-4 border-t-2 border-[#1A1111]/12">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#3E2A2A]">
-              Cartes du bas (Outils &amp; Liens)
+              Cartes du bas (Liens &amp; Outils)
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <TextField
-                id="ui-tools-card-title"
-                label="Titre carte gauche"
-                value={draft.uiTexts.toolsCardTitle}
-                onChange={(v) => updateUi('toolsCardTitle', v)}
-              />
-              <TextField
                 id="ui-links-card-title"
-                label="Titre carte droite"
+                label="Titre carte gauche (Liens)"
                 value={draft.uiTexts.linksCardTitle}
                 onChange={(v) => updateUi('linksCardTitle', v)}
+              />
+              <TextField
+                id="ui-tools-card-title"
+                label="Titre carte droite (Outils)"
+                value={draft.uiTexts.toolsCardTitle}
+                onChange={(v) => updateUi('toolsCardTitle', v)}
               />
             </div>
           </div>

@@ -49,6 +49,12 @@ export const siteContentPayloadSchema = z.object({
       navVisioLabel: z.string().trim().max(40).optional(),
       headerToolsButton: z.string().trim().max(40).optional(),
       headerLinksButton: z.string().trim().max(40).optional(),
+      headerInstallButton: z.string().trim().max(40).optional(),
+
+      installStepHeaderLabel: z.string().trim().max(120).optional(),
+      installStepButtonTodo: z.string().trim().max(50).optional(),
+      installStepButtonDone: z.string().trim().max(50).optional(),
+      installStepActionButton: z.string().trim().max(60).optional(),
 
       step01HeaderLabel: z.string().trim().max(120).optional(),
       step01ButtonTodo: z.string().trim().max(50).optional(),
@@ -87,6 +93,21 @@ export const siteContentPayloadSchema = z.object({
       step11ButtonTodo: z.string().trim().max(50).optional(),
       step11ButtonDone: z.string().trim().max(50).optional(),
       suiteModulePrefix: z.string().trim().max(40).optional(),
+
+      step12HeaderLabel: z.string().trim().max(120).optional(),
+      step12ButtonTodo: z.string().trim().max(50).optional(),
+      step12ButtonDone: z.string().trim().max(50).optional(),
+      step12TrueEssenceButton: z.string().trim().max(80).optional(),
+      step12InspyrButton: z.string().trim().max(80).optional(),
+
+      step13HeaderLabel: z.string().trim().max(120).optional(),
+      step13ButtonTodo: z.string().trim().max(50).optional(),
+      step13ButtonDone: z.string().trim().max(50).optional(),
+      step13OpenButton: z.string().trim().max(80).optional(),
+
+      step14HeaderLabel: z.string().trim().max(120).optional(),
+      step14ButtonTodo: z.string().trim().max(50).optional(),
+      step14ButtonDone: z.string().trim().max(50).optional(),
 
       toolsCardTitle: z.string().trim().max(100).optional(),
       linksCardTitle: z.string().trim().max(100).optional(),
@@ -144,6 +165,9 @@ export const siteContentPayloadSchema = z.object({
     telegramDownloadUrl: requiredExternalUrl,
     inspyrAppDownloadUrl: optionalExternalUrl,
     zoomReplayUrl: optionalExternalUrl,
+    facebookTrueEssenceUrl: optionalExternalUrl.optional(),
+    facebookInspyrUrl: optionalExternalUrl.optional(),
+    bloomAppUrl: optionalExternalUrl.optional(),
   }),
   circles: z
     .array(

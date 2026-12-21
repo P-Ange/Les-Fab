@@ -13,10 +13,10 @@ interface AdminLinksTabProps {
 }
 
 const STEP_LINK_IDS = [
-  { id: 3, label: 'Étape 03 · Groupe Telegram Les F.A.B.', placeholder: 'https://t.me/...' },
-  { id: 4, label: 'Étape 04 · Canal Point Info (Inspyr)', placeholder: 'https://t.me/...' },
-  { id: 5, label: 'Étape 05 · Cercle True Essence', placeholder: 'https://t.me/...' },
-  { id: 6, label: 'Étape 06 · Google Drive Les F.A.B.', placeholder: 'https://drive.google.com/...' },
+  { id: 3, label: 'Étape 04 · Groupe Telegram Les F.A.B.', placeholder: 'https://t.me/...' },
+  { id: 4, label: 'Étape 05 · Canal Point Info (Inspyr)', placeholder: 'https://t.me/...' },
+  { id: 5, label: 'Étape 06 · Cercle True Essence', placeholder: 'https://t.me/...' },
+  { id: 6, label: 'Étape 07 · Google Drive Les F.A.B.', placeholder: 'https://drive.google.com/...' },
 ];
 
 export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
@@ -175,7 +175,7 @@ export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="link-inspyr-app" className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#1A1111]">
-                Étape 07 · Télécharger l’application Inspyr
+                Étape 08 · Télécharger l’application Inspyr
               </label>
               {renderUrlWarning(draft.links.inspyrAppDownloadUrl)}
             </div>
@@ -192,7 +192,7 @@ export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="link-zoom-replay" className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#1A1111]">
-                Étape 09 · Replay du Zoom de démarrage
+                Étape 10 · Replay du Zoom de démarrage
               </label>
               {renderUrlWarning(draft.links.zoomReplayUrl)}
             </div>
@@ -202,6 +202,123 @@ export function AdminLinksTab({ draft, onChange }: AdminLinksTabProps) {
               value={draft.links.zoomReplayUrl}
               onChange={(e) => updateCoreLink('zoomReplayUrl', e.target.value)}
               placeholder="https://..."
+              className="w-full px-3.5 min-h-[44px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+            />
+          </div>
+
+          <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-white border-2 border-[#1A1111]">
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#3E2A2A]">
+                Étape 13 · Bouton Facebook True Essence
+              </p>
+              <div className="space-y-1">
+                <label
+                  htmlFor="label-fb-true-essence"
+                  className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-[#1A1111]"
+                >
+                  Nom du bouton
+                </label>
+                <input
+                  id="label-fb-true-essence"
+                  type="text"
+                  value={draft.uiTexts.step12TrueEssenceButton}
+                  onChange={(e) =>
+                    onChange({
+                      ...draft,
+                      uiTexts: {
+                        ...draft.uiTexts,
+                        step12TrueEssenceButton: e.target.value,
+                      },
+                    })
+                  }
+                  placeholder="Liens FB True Essence"
+                  className="w-full px-3.5 min-h-[42px] bg-[#FDF7F4] text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="link-fb-true-essence"
+                    className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-[#1A1111]"
+                  >
+                    Lien URL
+                  </label>
+                  {renderUrlWarning(draft.links.facebookTrueEssenceUrl)}
+                </div>
+                <input
+                  id="link-fb-true-essence"
+                  type="url"
+                  value={draft.links.facebookTrueEssenceUrl}
+                  onChange={(e) => updateCoreLink('facebookTrueEssenceUrl', e.target.value)}
+                  placeholder="https://www.facebook.com/groups/..."
+                  className="w-full px-3.5 min-h-[42px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#3E2A2A]">
+                Étape 13 · Bouton Facebook Inspyr
+              </p>
+              <div className="space-y-1">
+                <label
+                  htmlFor="label-fb-inspyr"
+                  className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-[#1A1111]"
+                >
+                  Nom du bouton
+                </label>
+                <input
+                  id="label-fb-inspyr"
+                  type="text"
+                  value={draft.uiTexts.step12InspyrButton}
+                  onChange={(e) =>
+                    onChange({
+                      ...draft,
+                      uiTexts: {
+                        ...draft.uiTexts,
+                        step12InspyrButton: e.target.value,
+                      },
+                    })
+                  }
+                  placeholder="Lien FB Inspyr"
+                  className="w-full px-3.5 min-h-[42px] bg-[#FDF7F4] text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="link-fb-inspyr"
+                    className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-[#1A1111]"
+                  >
+                    Lien URL
+                  </label>
+                  {renderUrlWarning(draft.links.facebookInspyrUrl)}
+                </div>
+                <input
+                  id="link-fb-inspyr"
+                  type="url"
+                  value={draft.links.facebookInspyrUrl}
+                  onChange={(e) => updateCoreLink('facebookInspyrUrl', e.target.value)}
+                  placeholder="https://www.facebook.com/groups/..."
+                  className="w-full px-3.5 min-h-[42px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="link-bloom-app" className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#1A1111]">
+                Étape 14 · Application Bloom
+              </label>
+              {renderUrlWarning(draft.links.bloomAppUrl)}
+            </div>
+            <input
+              id="link-bloom-app"
+              type="url"
+              value={draft.links.bloomAppUrl}
+              onChange={(e) => updateCoreLink('bloomAppUrl', e.target.value)}
+              placeholder="https://olfactif-kiosque.ai.studio/"
               className="w-full px-3.5 min-h-[44px] bg-white text-[#1A1111] placeholder:text-[#7A635E] border-2 border-[#1A1111] rounded-lg text-[13.5px] font-semibold outline-none"
             />
           </div>
